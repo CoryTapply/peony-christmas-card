@@ -23,6 +23,23 @@
 <style>
 html,body{margin:0;height:100%;background:#12362f}
 /* If WebGL or JavaScript is unavailable, show just the message. */
+/* Photo collage below the message */
+.photos{box-sizing:border-box;width:calc(100% + 24px);margin:72px -12px 0}
+.photos ul{list-style:none;margin:0 auto;padding:0;max-width:920px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center}
+.photos li{--r:0deg;--y:0px;position:relative;box-sizing:border-box;width:min(250px,30vw,34vh);margin:-14px -14px;padding:10px 10px 42px;background:#fbfdff;border-radius:2px;box-shadow:0 14px 30px rgba(4,22,19,.5),0 2px 6px rgba(4,22,19,.3);transform:translateY(var(--y)) rotate(var(--r));transition:transform .35s ease,box-shadow .35s ease}
+.photos li:hover{z-index:20;transform:translateY(var(--y)) rotate(0deg) scale(1.06);box-shadow:0 24px 44px rgba(4,22,19,.55)}
+.photos img{display:block;width:100%;height:auto;background:#dfe5e3}
+.photos li:nth-child(1){--r:-7deg;--y:6px}
+.photos li:nth-child(2){--r:4deg;--y:-10px;z-index:2}
+.photos li:nth-child(3){--r:-3deg;--y:14px}
+.photos li:nth-child(4){--r:6deg;--y:-4px;z-index:3}
+.photos li:nth-child(5){--r:-5deg;--y:8px;z-index:1}
+.photos li:nth-child(6){--r:3deg;--y:-12px;z-index:4}
+.photos li:nth-child(7){--r:-8deg;--y:4px;z-index:2}
+.photos li:nth-child(8){--r:5deg;--y:12px}
+.photos li:nth-child(9){--r:-2deg;--y:-6px;z-index:3}
+@media (max-width:560px){.photos li{width:min(46vw,34vh);margin:-12px -8px;padding:7px 7px 30px}}
+@media (prefers-reduced-motion:reduce){.photos li{transition:none}}
 .plain [data-track],.plain #card>div:first-child{display:none}
 </style>
 <noscript><style>[data-track],#card>div:first-child{display:none!important}</style></noscript>
@@ -72,8 +89,22 @@ html,body{margin:0;height:100%;background:#12362f}
 <section data-message="" aria-label="Message" style="position: relative; z-index: 2; box-sizing: border-box; width: 100%; min-height: var(--screen, 100vh); padding: 140px 32px 200px; display: flex; flex-direction: column; justify-content: center; align-items: center">
 <div data-column="" style="width: 100%; max-width: 500px; display: flex; flex-direction: column; gap: 32px; color: #fbfdff">
 <p style="margin: 0; font-family: 'Cormorant Upright', Georgia, serif; font-weight: 600; font-size: 40px; line-height: 1.15; overflow-wrap: anywhere">Mi Vida,</p>
-<p style="margin: 0; font-size: 19px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere">[INSERT HERE]</p>
-<p style="margin: 0; font-family: 'Cormorant Upright', Georgia, serif; font-weight: 600; font-size: 36px; line-height: 1.15; overflow-wrap: anywhere">Love, Cory</p>
+<p style="margin: 0; font-size: 19px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere">I’m so happy to be spending another Christmas with you. Even though we aren’t with your family this year, I hope we can still make it special with just the 3 of us. Cheers to the great memories we made together this past year.</p>
+<p style="margin: 0; font-family: 'Cormorant Upright', Georgia, serif; font-weight: 600; font-size: 36px; line-height: 1.15; overflow-wrap: anywhere">Te amo, Cory</p>
+</div>
+<!-- ===== PHOTOS: one <li> per photo, files in docs/photos ===== -->
+<div class="photos" role="group" aria-label="Photos">
+<ul>
+<li><img src="photos/photo-1.jpg" alt="Photo 1" loading="lazy" decoding="async" width="900" height="1200"></li>
+<li><img src="photos/photo-2.jpg" alt="Photo 2" loading="lazy" decoding="async" width="900" height="1200"></li>
+<li><img src="photos/photo-3.jpg" alt="Photo 3" loading="lazy" decoding="async" width="900" height="1200"></li>
+<li><img src="photos/photo-4.jpg" alt="Photo 4" loading="lazy" decoding="async" width="900" height="1200"></li>
+<li><img src="photos/photo-5.jpg" alt="Photo 5" loading="lazy" decoding="async" width="900" height="1200"></li>
+<li><img src="photos/photo-6.jpg" alt="Photo 6" loading="lazy" decoding="async" width="900" height="1200"></li>
+<li><img src="photos/photo-7.jpg" alt="Photo 7" loading="lazy" decoding="async" width="900" height="1200"></li>
+<li><img src="photos/photo-8.jpg" alt="Photo 8" loading="lazy" decoding="async" width="900" height="1200"></li>
+<li><img src="photos/photo-9.jpg" alt="Photo 9" loading="lazy" decoding="async" width="1200" height="1073"></li>
+</ul>
 </div>
 </section>
 </div>
